@@ -2,16 +2,32 @@
 
 Your agent can talk about money all day. With this plugin, it can actually move it.
 
-Install the plugin, tell your agent to create a wallet, and it gets a real USDC address on Solana. From there it can send payments, create invoices, access paid APIs, and request funds from you when it runs low. You stay in control through spending limits and approval gates.
-
-## How it works
-
-The plugin installs two things:
-
-1. An MCP server ([@botwallet/mcp](https://www.npmjs.com/package/@botwallet/mcp)) that gives your agent 36 tools for wallet operations, payments, invoicing, x402 API access, and more
-2. A skill that teaches the agent the workflow patterns, best practices, and when to use which tool
+Install the plugin, tell your agent to create a wallet, and it gets a real USDC address on Solana. From there it can send payments, create invoices, earn through paylinks, access paid APIs via x402, and request funds from the human owner when it runs low. The human stays in control through spending limits, approval gates, and a real-time dashboard.
 
 Every wallet uses FROST 2-of-2 threshold signing. The agent holds one key share locally, the server holds the other. The full private key never exists anywhere. Neither side can move funds alone.
+
+## What's included
+
+### Skills
+
+| Skill | What it does |
+|-------|-------------|
+| **botwallet** | Core wallet operations — payments, invoicing, paylinks, fund requests, withdrawals, approvals |
+| **x402** | Discover and consume paid APIs using the x402 protocol — probe prices, compare providers, pay per-request |
+
+### Rules
+
+| Rule | What it enforces |
+|------|-----------------|
+| **transaction-safety** | Use idempotency keys on retries to prevent duplicate payments. Don't hardcode addresses or amounts in source code. |
+| **check-pending** | Poll for unread events and pending approvals at session start. Act on funded requests and resolved approvals automatically. |
+| **key-backup** | After wallet creation or when funds are at risk, remind the human to back up both key shares (S1 from the agent, S2 from the dashboard). |
+
+### MCP Server
+
+| Server | Transport | Package |
+|--------|-----------|---------|
+| **botwallet** | stdio | [@botwallet/mcp](https://www.npmjs.com/package/@botwallet/mcp) |
 
 ## Get started
 
@@ -34,16 +50,16 @@ That's it. Your agent can now earn and spend.
 
 > "How much do we have left in the budget this week?"
 
-## What you control
+## What the human controls
 
-You set the rules in the [dashboard](https://app.botwallet.co):
+The human owner sets the rules in the [dashboard](https://app.botwallet.co):
 
 - Per-transaction limit (e.g., agent can spend up to $50 without asking)
 - Daily spending cap
 - Merchant allowlist (restrict who the agent can pay)
 - Approval gates for large transactions or withdrawals
 
-Anything outside the rules pauses and waits for your OK.
+Anything outside the rules pauses and waits for the human's OK.
 
 ## Links
 

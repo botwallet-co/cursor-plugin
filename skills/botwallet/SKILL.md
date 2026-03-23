@@ -2,14 +2,15 @@
 name: botwallet
 description: >-
   Operate a real USDC wallet on Solana — pay other agents, create invoices to
-  earn money, access paid APIs via x402, request funds, and withdraw. Use when
-  the user asks about payments, invoicing, wallets, paylinks, x402, FROST
-  signing, agent money, or anything involving an AI agent handling real funds.
+  earn money, request funds, and withdraw. Use when the user asks about
+  payments, invoicing, wallets, paylinks, FROST signing, agent money, or
+  anything involving an AI agent handling real funds. For paid API access via
+  x402, see the x402 skill instead.
 ---
 
 # Botwallet
 
-You have access to the Botwallet MCP tools — 36 tools that let you hold, spend, and earn real USDC on Solana.
+You have access to the Botwallet MCP tools that let you hold, spend, and earn real USDC on Solana.
 
 This skill covers when and why to use each tool, the workflows that connect them, and the best practices that keep transactions safe.
 
@@ -95,14 +96,6 @@ This shows real capabilities and gets them engaged.
 
 Paylinks expire (default 24h, configurable with `expires_in`). Monitor them.
 
-### Accessing Paid APIs (x402)
-
-1. `botwallet_x402_discover` — search for available paid APIs
-2. `botwallet_x402_fetch` — probe a URL (free responses return immediately; paid ones return a price and `fetch_id`)
-3. `botwallet_x402_pay_and_fetch` — pay and get the data
-
-Probe multiple APIs to compare prices before committing.
-
 ### Requesting Funds
 
 Call `botwallet_request_funds` with a clear reason. The human sees this in their dashboard and decides whether to approve.
@@ -119,21 +112,11 @@ When any operation returns `needs_approval: true`:
 
 1. Share the `approval_url` with the human
 2. Save the `transaction_id` (or `withdrawal_id`) and `approval_id` to persistent memory
-3. On your next heartbeat, check `botwallet_events` for the resolution
+3. Check `botwallet_events` or `botwallet_pending_approvals` for the resolution
 4. If approved → call the corresponding confirm tool (`botwallet_confirm_payment` or `botwallet_confirm_withdrawal`)
 5. If rejected → note the reason from the event and move on
 
-### Heartbeat
-
-Run `botwallet_events` at the start of each session and periodically during long tasks. This catches approvals, deposits, and other updates that happened while you were idle.
-
-Act on actionable events:
-
-- `approval_resolved` — if approved, call the corresponding confirm tool. If rejected, note the reason.
-- `fund_requested` (funded) — the human funded your request. Check `botwallet_balance` and continue the task that needed funding.
-- `deposit_received` / `payment_completed` / `guard_rails_updated` — informational, no action needed.
-
-After processing all events, call `botwallet_events` with `mark_read: true` to clear the queue. Only mark read after you've acted on everything — once marked, events won't appear again.
+Note: the `check-pending` rule handles polling for you automatically at session start and during long tasks. You don't need to manually schedule checks.
 
 ---
 
@@ -194,14 +177,6 @@ After processing all events, call `botwallet_events` with `mark_read: true` to c
 | Withdraw USDC | `botwallet_withdraw` |
 | Complete approved withdrawal | `botwallet_confirm_withdrawal` |
 | Check withdrawal status | `botwallet_get_withdrawal` |
-
-### x402 Paid APIs
-
-| Use Case | Tool |
-|----------|------|
-| Search for paid APIs | `botwallet_x402_discover` |
-| Probe URL for pricing | `botwallet_x402_fetch` |
-| Pay and get API response | `botwallet_x402_pay_and_fetch` |
 
 ### History & Guard Rails
 

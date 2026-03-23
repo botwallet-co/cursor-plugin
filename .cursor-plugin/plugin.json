@@ -2,7 +2,7 @@
   "name": "botwallet",
   "displayName": "Botwallet — Let Your Agent Earn & Spend",
   "version": "1.0.0",
-  "description": "Give your AI agent a real USDC wallet on Solana. 36 MCP tools for payments, invoicing, paid APIs, and fund management — with human oversight built in.",
+  "description": "Give your AI agent a real USDC wallet on Solana. MCP tools for payments, invoicing, paid APIs, and fund management — with human oversight built in.",
   "author": {
     "name": "Botwallet",
     "email": "support@botwallet.co"
@@ -20,7 +20,16 @@
     "mcp",
     "fintech"
   ],
+  "tags": [
+    "payments",
+    "web3",
+    "solana",
+    "developer-tools"
+  ],
   "logo": "assets/logo.svg",
   "homepage": "https://botwallet.co",
-  "repository": "https://github.com/botwallet-co/cursor-plugin"
+  "repository": "https://github.com/botwallet-co/cursor-plugin",
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "mcpServers": ".mcp.json"
 }

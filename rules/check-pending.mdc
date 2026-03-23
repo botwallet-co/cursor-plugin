@@ -1,0 +1,16 @@
+---
+description: Poll for pending approvals, funded requests, and other wallet events
+alwaysApply: true
+---
+
+At the start of each session, call `botwallet_events` (unread events only) and `botwallet_pending_approvals` to catch anything that happened while you were idle.
+
+Act on what you find:
+
+- `approval_resolved` — if the human approved, call the corresponding confirm tool (`botwallet_confirm_payment` or `botwallet_confirm_withdrawal`). If rejected, note the reason and move on.
+- `fund_request_funded` — the human funded your request. Check `botwallet_balance` and resume the task that was blocked on funding.
+- `deposit_received`, `payment_completed`, `paylink_received`, `guardrails_updated` — informational. No action needed, but worth noting if relevant to the current task.
+
+After processing all actionable events, call `botwallet_events` with `mark_read: true` to clear the queue. Only mark read after you've acted on everything — once marked, events won't reappear.
+
+During long sessions, re-check `botwallet_pending_approvals` periodically if you're waiting on a human decision.

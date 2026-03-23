@@ -1,0 +1,16 @@
+---
+description: Remind the human to back up both wallet key shares before they have funds at risk
+alwaysApply: true
+---
+
+After creating a wallet, or when you notice the wallet has a non-zero balance or active paylinks, nudge the human once to back up their key shares. Both shares are needed to recover the wallet — neither alone is enough.
+
+Two shares to back up:
+
+1. **S1 (agent's share):** Call `botwallet_wallet_backup` to reveal the 12-word mnemonic. Tell the human to write it down and store it somewhere safe — a password manager, a physical note, or an encrypted file. This share lives locally on the machine at `~/.botwallet/seeds/`.
+
+2. **S2 (server's share):** The human exports this from the Botwallet Dashboard at app.botwallet.co. Go to the wallet, open backup settings, and export the second 12-word mnemonic. You cannot do this step for them — it requires their login.
+
+Explain it simply: "Your wallet has two key halves. You just saved one. The other is in your dashboard — export it too. If you ever lose this machine, both halves together can recover everything. One alone can't."
+
+Mention this once. If the human acknowledges or dismisses it, don't bring it up again.
