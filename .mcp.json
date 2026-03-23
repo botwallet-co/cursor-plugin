@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "botwallet": {
+      "command": "npx",
+      "args": ["-y", "@botwallet/mcp"]
+    }
+  }
+}
